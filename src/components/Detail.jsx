@@ -1,6 +1,6 @@
 import React from 'react'
 import { RENT_TYPES, HOME_TYPES, MODES, rentPerPerson, commuteFor, livingText, livingLabel } from '../domain/model.js'
-import { eur, SHORT, HOW_CHIP, Icon } from './ui.jsx'
+import { eur, SHORT, rentChip, Icon } from './ui.jsx'
 import { SaveButton } from './Shortlist.jsx'
 import { CostCard } from './Cost.jsx'
 import { LiveRoutes } from './Live.jsx'
@@ -30,7 +30,7 @@ export default function Detail({ area, s, campus, rank, data, onBack }) {
 
       {rent && <Section icon="home" badge="b-teal" title="Your rent" conf={rent.confidence} source={`RTB via CSO, ${src.rent.asOf}, ${src.rent.licence}`}>
         <p className="big"><b>{eur(rent.perPerson)}</b> a month, your share</p>
-        <p>{livingLabel(s)}, {HOME_TYPES[s.ptype].toLowerCase()}: average {eur(rent.total)}{rent.people > 1 ? ` split ${rent.people} ways` : ' for the whole home'}. <span className={`chip ${rent.how === 'published' ? 'pub' : rent.how}`}>{HOW_CHIP[rent.how]}{rent.how === 'carried' ? ` from ${rent.q}` : ''}</span></p>
+        <p>{livingLabel(s)}, {HOME_TYPES[s.ptype].toLowerCase()}: average {eur(rent.total)}{rent.people > 1 ? ` split ${rent.people} ways` : ' for the whole home'}. <span className={`chip ${rent.how === 'published' ? 'pub' : rent.how}`}>{rentChip(rent)}{rent.how === 'carried' ? ` from ${rent.q}` : ''}</span></p>
         <p className="hint">Scaled up from the RTB's published existing-tenancy figure ({eur(rent.rtbTotal)}) to new-tenancy level, using the RTB's own new-vs-existing split for Dublin. Still not a live asking price for a specific listing. <a href="#/method">How this is worked out, and how it compares with Daft.ie's own report</a></p>
       </Section>}
 

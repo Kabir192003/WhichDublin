@@ -7,6 +7,13 @@ export const SHORT = { tcd: 'Trinity', ucd: 'UCD', dcu: 'DCU', tud: 'TU Dublin',
 export const CONF = { high: 'High confidence', medium: 'Medium confidence', low: 'Low confidence' }
 export const Conf = ({ level }) => level ? <span className={`conf conf-${level}`}>{CONF[level]}</span> : null
 export const HOW_CHIP = { published: 'Rent published', carried: 'Rent carried forward', estimated: 'Rent estimated' }
+// Chip text that says when the figure is from, in plain words: "carried forward" alone meant nothing to a first-time renter.
+const quarter = (q) => (q && /^\d{4}Q\d$/.test(q) ? `Q${q[5]} ${q.slice(0, 4)}` : '')
+export const rentChip = (r) => {
+  const when = quarter(r?.q)
+  if (!when) return HOW_CHIP[r?.how] || ''
+  return { published: `RTB rent, ${when}`, carried: `Older RTB rent (${when}), adjusted`, estimated: `Estimated from ${when} data` }[r.how] || HOW_CHIP[r.how]
+}
 
 // Lucide icons (lucide.dev): one consistent, hand-tuned set instead of ad-hoc paths.
 const ICONS = {

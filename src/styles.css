@@ -417,3 +417,9 @@ thead th { font-size: 12px; color: var(--muted); font-weight: 600 }
 .fit.none { padding: 10px 12px; border-radius: var(--r); background: var(--sand-50); color: var(--ink) }
 .fit.none p { margin: 0 0 8px }
 .fit-fix { display: flex; flex-wrap: wrap; gap: 8px }
+
+/* Touch targets: filter selects, disclosure summaries and inline list links were 16 to 22px tall,
+   under the 24px WCAG 2.5.8 minimum and fiddly on a phone. */
+.filters select, .res-head select, details > summary, details.more .link { min-height: 28px; }
+details > summary { display: list-item; padding-block: 6px; cursor: pointer; }
+details.more li { padding-block: 2px; }

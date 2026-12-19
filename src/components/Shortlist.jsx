@@ -4,7 +4,7 @@ import { rentPerPerson, commuteFor, travelCost, costRange, RENT_TYPES, HOME_TYPE
 import { BILLS, GROCERIES, PHONE, BER_FACTOR } from '../content/facts.js'
 import { useCostSettings, fareFor } from './Cost.jsx'
 import { useAccount } from '../domain/account.js'
-import { eur, SHORT, Icon, Pill, CONF, HOW_CHIP } from './ui.jsx'
+import { eur, SHORT, Icon, Pill, CONF, rentChip } from './ui.jsx'
 
 const MODE_LABEL = { transit: 'Bus / Luas', bikeshare: 'Dublinbikes', cycle: 'Own bike', walk: 'Walk' }
 const num = (v) => (v === '' || v == null ? null : Number(v))
@@ -119,7 +119,7 @@ export default function Shortlist({ data, s, set, shared }) {
                       </span></th>))}</tr></thead>
                   <tbody>
                     {group('Cost each month')}
-                    {row('Rent, your share', livingLabel(s), (x) => x.r && <><b className="num">{eur(x.rent)}</b><br /><span className={`chip ${x.r.how === 'published' ? 'pub' : x.r.how}`}>{HOW_CHIP[x.r.how]}</span></>, (x) => x.rent)}
+                    {row('Rent, your share', livingLabel(s), (x) => x.r && <><b className="num">{eur(x.rent)}</b><br /><span className={`chip ${x.r.how === 'published' ? 'pub' : x.r.how}`}>{rentChip(x.r)}</span></>, (x) => x.rent)}
                     {row('Typical month in total', 'Rent, travel, bills, groceries, phone', (x) => x.month != null && <b className="num">{eur(x.month)}</b>, (x) => x.month)}
                     {group(`Getting to ${college}`)}
                     {row(MODES[s.mode].label, s.mode === 'transit' ? 'Timetabled, leaving around 8am' : 'Estimate from distance', (x) => x.trip && <><b className="num">{x.commute} min</b>{x.trip.kind === 'scheduled' && <><br /><span className="hint">{x.trip.changes} change{x.trip.changes === 1 ? '' : 's'}, {x.trip.walkMinutes} min on foot</span></>}</>, (x) => x.commute)}

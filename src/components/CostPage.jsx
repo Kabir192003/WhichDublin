@@ -3,7 +3,7 @@ import { useShortlist } from '../domain/shortlist.js'
 import { HOME_TYPES, MODES, rentForHome, hourLimit, grossPay, costRange, travelCost, firstMonth } from '../domain/model.js'
 import { WAGE, STUDENT_WORK, BILLS, GROCERIES, PHONE, BER_FACTOR, IRP } from '../content/facts.js'
 import { CostCard, useCostSettings, fareFor } from './Cost.jsx'
-import { Pill, eur, HOW_CHIP, Icon } from './ui.jsx'
+import { Pill, eur, rentChip, Icon } from './ui.jsx'
 
 const MODE_LABEL = { transit: 'Bus / Luas', bikeshare: 'Dublinbikes', cycle: 'Own bike', walk: 'Walk' }
 const KEY = 'settld.cost.area', HOME_KEY = 'settld.cost.home'
@@ -65,7 +65,7 @@ export default function CostPage({ data, s, set }) {
             <Pill label="Travel" value={s.mode} onChange={(v) => set({ mode: v })} options={Object.keys(MODES).map((k) => [k, MODE_LABEL[k]])} />
           </div>
           {!area && <p className="hint" style={{ marginBottom: 0 }}>Pick an area to see its monthly cost. Not sure where yet? <a href="#/areas">Explore areas</a> first.</p>}
-          {area && rent && <p className="hint" style={{ marginBottom: 0 }}>{BEDS.find(([k]) => k === home.beds)[1]}, {people} {people === 1 ? 'person' : 'people'} ({layout(home.beds, people)}). The whole home averages {eur(rent.total)}, so your share is {eur(rent.perPerson)}. Bills are split the same way. An average, not a quote. <span className={`chip ${rent.how === 'published' ? 'pub' : rent.how}`}>{HOW_CHIP[rent.how]}</span></p>}
+          {area && rent && <p className="hint" style={{ marginBottom: 0 }}>{BEDS.find(([k]) => k === home.beds)[1]}, {people} {people === 1 ? 'person' : 'people'} ({layout(home.beds, people)}). The whole home averages {eur(rent.total)}, so your share is {eur(rent.perPerson)}. Bills are split the same way. An average, not a quote. <span className={`chip ${rent.how === 'published' ? 'pub' : rent.how}`}>{rentChip(rent)}</span></p>}
           {area && !rent && <p className="notice-inline">There is no rent figure for this kind of home in {area.name}. Try another home type.</p>}
         </section>
 

@@ -5,7 +5,7 @@ import Controls from './Controls.jsx'
 import { SaveButton, ShortlistBar } from './Shortlist.jsx'
 import { rankAreas, PRESETS } from '../domain/rank.js'
 import { RENT_TYPES, HOME_TYPES, MODES, WORK_CATEGORIES, buildRows, workMix, isShared, sharers, livingText, livingLabel } from '../domain/model.js'
-import { eur, SHORT, Pill, HOW_CHIP, Icon, Modal, ExploreSwitch } from './ui.jsx'
+import { eur, SHORT, Pill, rentChip, Icon, Modal, ExploreSwitch } from './ui.jsx'
 
 const BUDGETS = Array.from({ length: 23 }, (_, i) => 400 + i * 100)
 const MODE_LABEL = { transit: 'Bus / Luas', bikeshare: 'Dublinbikes', cycle: 'Own bike', walk: 'Walk' }
@@ -34,6 +34,7 @@ export default function Finder({ data, s, set, initial }) {
   const budgets = BUDGETS.includes(s.budget) ? BUDGETS : [...BUDGETS, s.budget].sort((a, b) => a - b)
   const timeNote = s.mode === 'transit' ? 'at 8am' : 'estimate'
   const pick = (id) => { setSelected(id); setTab('list') }
+  const nearCount = result.overBudget.filter((o) => o.over < 100).length
 
   return (
     <div className="finder" data-tab={tab}>
@@ -92,7 +93,7 @@ export default function Finder({ data, s, set, initial }) {
                       <span className="stat s-groc"><b>{a.nearestBudgetGroceryMinutes ?? '–'} min</b><small>walk to Lidl/Aldi</small></span>
                     </button>
                     <div className="tags">
-                      <span className={`chip ${row._rent.how === 'published' ? 'pub' : row._rent.how}`}>{HOW_CHIP[row._rent.how]}</span>
+                      <span className={`chip ${row._rent.how === 'published' ? 'pub' : row._rent.how}`}>{rentChip(row._rent)}</span>
                       {mix?.top && <span className="chip">Good for {WORK_CATEGORIES[mix.top].label.toLowerCase()} work</span>}
                       {a.nearestDock && a.nearestDock.walkMinutes <= 6 && <span className="chip">Dublinbikes {a.nearestDock.walkMinutes} min</span>}
                       {a.transit?.routes?.tram?.length > 0 && <span className="chip">Luas {a.transit.routes.tram.join(' / ')}</span>}
@@ -102,7 +103,7 @@ export default function Finder({ data, s, set, initial }) {
             </ol>
 
             {result.overBudget.length > 0 && (
-              <details className="more"><summary>{result.overBudget.length} {result.overBudget.length === 1 ? 'area is' : 'areas are'} over budget</summary>
+              <details className="more"><summary>{result.overBudget.length} {result.overBudget.length === 1 ? 'area is' : 'areas are'} over budget{nearCount > 0 ? `, ${nearCount} by less than €100` : ''}</summary>
                 <ul>{result.overBudget.slice(0, 20).map((o) => <li key={o.id}><button className="link" onClick={() => pick(o.id)}>{byId[o.id].label}</button> <span className="muted">{eur(o.over)} over</span></li>)}</ul></details>)}
             {result.missing.length > 0 && (
               <details className="more"><summary>{result.missing.length} {result.missing.length === 1 ? 'area has' : 'areas have'} no {MODE_LABEL[s.mode].toLowerCase()} journey to {SHORT[s.campus]}</summary>
